@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VIDA TV</title>
+<style>
+:root{--bg:#08111f;--panel:#142238;--line:#30445f;--mint:#35d6b3;--txt:#f4f7fb;--muted:#aebbd0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:20px Arial,sans-serif}
+header{padding:24px 5vw;background:#0d192b;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:36px;font-weight:bold}.logo span{color:var(--mint)}.sub{font-size:15px;color:var(--muted)}
+nav{padding:16px 5vw;display:flex;gap:12px;flex-wrap:wrap}
+button,.tile{background:var(--panel);border:2px solid var(--line);border-radius:14px;color:var(--txt);font-size:19px;padding:14px 20px;cursor:pointer}
+button:focus,.tile:focus{outline:4px solid var(--mint);outline-offset:3px;border-color:var(--mint)}
+main{padding:10px 5vw 45px}.hero{padding:38px;border-radius:22px;background:linear-gradient(110deg,#16445a,#1b2b4b);margin:12px 0 28px}
+h1{font-size:clamp(30px,5vw,52px);margin:0 0 12px}p{line-height:1.5}.muted{color:var(--muted)}
+h2{font-size:28px;margin:28px 0 14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px}
+.tile{min-height:130px;text-align:left;display:flex;flex-direction:column;justify-content:space-between}
+.tile .emoji{font-size:30px}.tile strong{font-size:21px}.tile small{font-size:15px;color:var(--muted)}
+.player{display:none;margin-top:18px;padding:16px;background:#03070d;border:1px solid var(--line);border-radius:16px}.player.show{display:block}
+.screen{aspect-ratio:16/9;background:#000;display:grid;place-items:center;text-align:center;color:var(--muted);border-radius:10px;padding:18px}
+.notice{font-size:15px;color:var(--muted);margin-top:30px}footer{border-top:1px solid var(--line);padding:20px 5vw;color:var(--muted);font-size:14px}
+@media(min-width:900px){.grid{grid-template-columns:repeat(4,1fr)}}
+</style></head>
+<body>
+<header><div class="logo">VIDA <span>TV</span></div><div class="sub">Tu entretenimiento, en un solo lugar</div></header>
+<nav aria-label="Menú principal">
+<button data-go="inicio">⌂ Inicio</button><button data-go="canales">▣ TV en vivo</button><button data-go="peliculas">▶ Películas</button><button data-go="series">▤ Series</button>
+</nav>
+<main id="inicio">
+<section class="hero"><h1>Bienvenido a VIDA TV</h1><p>Una aplicación sencilla para pantallas Hisense con VIDAA. Navega con las flechas y el botón OK de tu control remoto.</p><button data-go="canales">Ver canales</button></section>
+<section id="canales"><h2>📺 Televisión gratuita</h2><div class="grid">
+<button class="tile" data-item="Noticias"><span class="emoji">📰</span><strong>Noticias</strong><small>Señales oficiales por agregar</small></button>
+<button class="tile" data-item="Cultura y documentales"><span class="emoji">🌎</span><strong>Cultura</strong><small>Contenido gratuito por agregar</small></button>
+<button class="tile" data-item="Música"><span class="emoji">🎵</span><strong>Música</strong><small>Canales oficiales por agregar</small></button>
+<button class="tile" data-item="Infantil"><span class="emoji">🧸</span><strong>Infantil</strong><small>Contenido familiar por agregar</small></button>
+</div><div class="player" id="player"><div class="screen" id="screen">Selecciona una categoría.</div><p id="selection"></p></div></section>
+<section id="peliculas"><h2>🎬 Películas</h2><div class="grid"><div class="tile"><span class="emoji">🍿</span><strong>Películas gratuitas</strong><small>Catálogo por configurar</small></div><div class="tile"><span class="emoji">⭐</span><strong>Clásicos</strong><small>Catálogo por configurar</small></div></div></section>
+<section id="series"><h2>📚 Series</h2><div class="grid"><div class="tile"><span class="emoji">📺</span><strong>Series gratuitas</strong><small>Catálogo por configurar</small></div><div class="tile"><span class="emoji">👨‍👩‍👧</span><strong>Familia</strong><small>Catálogo por configurar</small></div></div></section>
+<p class="notice">Prototipo de interfaz: todavía no reproduce canales, películas ni series. Solo se añadirán fuentes y enlaces autorizados por sus titulares. Para instalarla en VIDAA hace falta alojarla en una dirección HTTPS y usar un método de instalación compatible con el firmware del televisor.</p>
+</main><footer>VIDA TV · Proyecto independiente · No afiliado con Hisense ni VIDAA</footer>
+<script>
+const focusables=()=>Array.from(document.querySelectorAll('button,.tile')).filter(e=>e.offsetParent!==null);
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>document.getElementById(b.dataset.go).scrollIntoView({behavior:'smooth'})));
+document.querySelectorAll('[data-item]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('player').classList.add('show');document.getElementById('selection').textContent='Categoría: '+b.dataset.item;document.getElementById('screen').textContent='Aquí conectaremos fuentes oficiales y gratuitas.';}));
+document.addEventListener('keydown',e=>{let a=focusables(),i=a.indexOf(document.activeElement);if(i<0)return;if(['ArrowRight','ArrowDown'].includes(e.key)){e.preventDefault();a[(i+1)%a.length].focus()}if(['ArrowLeft','ArrowUp'].includes(e.key)){e.preventDefault();a[(i-1+a.length)%a.length].focus()}});
+</script></body></html>
